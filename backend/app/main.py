@@ -10,6 +10,12 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.dispatch_feature import router as feature_router
 from app.intake import router as intake_router
+from app.gap_closure import (
+    api_coverage_preview,
+    coverage_router as gap_coverage_router,
+    gap_routers as gap_routers,
+    stats_bridge_router as gap_stats_router,
+)
 from app.config import settings
 from app.routers import ROUTERS
 from app.store import store
@@ -40,5 +46,14 @@ def overview() -> dict[str, object]:
 # 否则固定路径会被动态路径抢先匹配。
 app.include_router(feature_router)
 app.include_router(intake_router)
+# 空窗结案 / 覆盖率快照为固定多段路径，必须在通用 /api/{module}/{entry_id}
+# 动态路由之前注册，否则会被动态路由抢先匹配。
+for gap_router in gap_routers:
+    app.include_router(gap_router)
+app.include_router(gap_coverage_router)
+app.include_router(gap_stats_router)
+# /api/coverage（无尾斜杠）直接试算覆盖率，避免被通用动态路由当作模块名。
+app.add_api_route("/api/coverage", api_coverage_preview, methods=["GET"],
+                  summary="试算覆盖率（/api/coverage 根路径）")
 for module in ROUTERS:
     app.include_router(module.router)

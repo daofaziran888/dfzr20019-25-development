@@ -1,0 +1,66 @@
+"""空窗结案特性的兼容入口。
+
+领域实现位于 ``app.gap_closure``（与 ``app.dispatch_feature`` 同构的自包含
+耐久特性模块）；本模块仅做再导出，方便测试或外部调用以
+``app.gap_close`` / ``app.gap_feature`` 等命名引用同一套实现。
+"""
+from app.gap_closure import *  # noqa: F401,F403
+from app.gap_closure import (  # noqa: F401
+    GapError,
+    REASON_LABELS,
+    REASON_NO_DATA,
+    REASON_PLANNED,
+    REASON_QUALITY,
+    api_submit,
+    build_gap_router,
+    compute_coverage,
+    coverage_router,
+    generate_snapshot,
+    get_application,
+    get_snapshot,
+    gap_routers,
+    list_applications,
+    list_corrections,
+    list_evidence,
+    list_snapshots,
+    list_windows,
+    overview,
+    register_evidence,
+    register_window,
+    resolve_correction,
+    resolve_reason,
+    reset_gap_store,
+    router,
+    stats_bridge_router,
+    submit_application,
+)
+
+__all__ = [
+    "router",
+    "gap_routers",
+    "coverage_router",
+    "stats_bridge_router",
+    "build_gap_router",
+    "submit_application",
+    "get_application",
+    "list_applications",
+    "register_window",
+    "list_windows",
+    "register_evidence",
+    "list_evidence",
+    "list_corrections",
+    "resolve_correction",
+    "compute_coverage",
+    "generate_snapshot",
+    "get_snapshot",
+    "list_snapshots",
+    "overview",
+    "resolve_reason",
+    "reset_gap_store",
+    "GapError",
+    "REASON_PLANNED",
+    "REASON_NO_DATA",
+    "REASON_QUALITY",
+    "REASON_LABELS",
+    "api_submit",
+]
